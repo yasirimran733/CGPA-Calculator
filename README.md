@@ -36,7 +36,7 @@ A simple and responsive web application to calculate your GPA and CGPA (Cumulati
 
 ## Screenshot
 
-[Add a screenshot of the application here](images/cgpa.png)
+![CGPA Calculator Screenshot](screenshot.png)
 
 ## Supported Grades
 

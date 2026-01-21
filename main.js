@@ -5,6 +5,12 @@ let totalWeights = 0.0;
 // Delete row functionality
 tableBody.addEventListener("click", (e) => {
   if (e.target && e.target.id === "deleteBtn") {
+    // Count only data rows (exclude header)
+    const rows = tableBody.querySelectorAll("tr");
+    if (rows.length === 1) {
+      alert("At least one course row is required.");
+      return;
+    }
     const row = e.target.closest("tr");
     row.remove();
     calculateGPAValues();
@@ -14,6 +20,15 @@ tableBody.addEventListener("click", (e) => {
 // Add new row functionality
 tableBody.addEventListener("click", (e) => {
   if (e.target && e.target.id !== "addCourse") return;
+
+  // Validate current row before adding new one
+  const creditInputs = document.querySelectorAll(".credit");
+  const lastCredit = creditInputs[creditInputs.length - 1].value;
+
+  if (!lastCredit || parseFloat(lastCredit) <= 0) {
+    alert("Please enter valid credit hours for the current course.");
+    return;
+  }
 
   calculateGPAValues();
   const newRow = document.createElement("tr");
@@ -28,6 +43,7 @@ tableBody.addEventListener("click", (e) => {
         max="5"
         step="0.5"
         placeholder="Enter Credit Hours"
+        value = "3"
         required
       />
     </td>
@@ -89,10 +105,13 @@ const ans = document.getElementById("ans");
 
 calculateGPA.addEventListener("click", () => {
   calculateGPAValues();
+
   if (totalCredits === 0) {
+    alert("Please add at least one course with valid credit hours.");
     ans.innerText = "0.00";
     return;
   }
+
   const gpa = totalWeights / totalCredits;
   ans.innerText = gpa.toFixed(2);
 });
@@ -110,6 +129,7 @@ calculateCGPA.addEventListener("click", () => {
   const prevCgpa = parseFloat(prevCGPA.value) || 0;
 
   if (totalCredits === 0 && prevCredits === 0) {
+    alert("Please enter credit hours and GPA for at least one semester.");
     cgpaAns.innerText = "0.00";
     return;
   }

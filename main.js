@@ -39,7 +39,7 @@ tableBody.addEventListener("click", (e) => {
         class="credit w-full border border-gray-300 rounded px-2 py-1 text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
         type="number"
         name="credit"
-        min="1"
+        min="0.5"
         max="5"
         step="0.5"
         placeholder="Enter Credit Hours"
@@ -52,16 +52,16 @@ tableBody.addEventListener("click", (e) => {
         class="grade w-full border border-gray-300 px-2 py-1 rounded text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
         name="grade"
       >
-        <option value="4.0">A (4.0)</option>
+        <option value="4.0">A  (4.0)</option>
         <option value="3.7">A- (3.7)</option>
         <option value="3.3">B+ (3.3)</option>
-        <option value="3.0">B (3.0)</option>
+        <option value="3.0">B  (3.0)</option>
         <option value="2.7">B- (2.7)</option>
         <option value="2.3">C+ (2.3)</option>
-        <option value="2.0">C (2.0)</option>
+        <option value="2.0">C  (2.0)</option>
         <option value="1.7">C- (1.7)</option>
-        <option value="1.3">D (1.3)</option>
-        <option value="1.0">F (1.0)</option>
+        <option value="1.3">D  (1.3)</option>
+        <option value="1.0">F  (1.0)</option>
       </select>
     </td>
     <td class="border border-gray-300 px-4 py-2">

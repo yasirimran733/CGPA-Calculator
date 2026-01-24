@@ -47,23 +47,19 @@ tableBody.addEventListener("click", (e) => {
         required
       />
     </td>
-    <td class="border border-gray-300 px-4 py-2">
-      <select
-        class="grade w-full border border-gray-300 px-2 py-1 rounded text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
-        name="grade"
-      >
-        <option value="4.0">A  (4.0)</option>
-        <option value="3.7">A- (3.7)</option>
-        <option value="3.3">B+ (3.3)</option>
-        <option value="3.0">B  (3.0)</option>
-        <option value="2.7">B- (2.7)</option>
-        <option value="2.3">C+ (2.3)</option>
-        <option value="2.0">C  (2.0)</option>
-        <option value="1.7">C- (1.7)</option>
-        <option value="1.3">D  (1.3)</option>
-        <option value="1.0">F  (1.0)</option>
-      </select>
-    </td>
+     <td class="border border-gray-300 px-4 py-2">
+                  <input
+                    class="marks w-full border border-gray-300 rounded px-2 py-1 text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    type="number"
+                    name="marks"
+                    id="marks"
+                    min="0"
+                    max="100"
+                    step="1"
+                    placeholder="Enter Marks Ex: 85"
+                    required
+                  />
+                </td>
     <td class="border border-gray-300 px-4 py-2">
       <div class="flex gap-2 justify-center flex-wrap">
         <button
@@ -89,11 +85,23 @@ function calculateGPAValues() {
   totalCredits = 0;
   totalWeights = 0.0;
   const creditInputs = document.querySelectorAll(".credit");
-  const gradeSelects = document.querySelectorAll(".grade");
+  const marksSelects = document.querySelectorAll(".marks");
 
   for (let i = 0; i < creditInputs.length; i++) {
     const credit = parseFloat(creditInputs[i].value) || 0;
-    const grade = parseFloat(gradeSelects[i].value) || 0;
+    const marks = parseFloat(marksSelects[i].value) || 0;
+    let grade = 0;
+    if (marks >= 85) grade = 4.0;
+    else if (marks >= 80) grade = 3.7;
+    else if (marks >= 75) grade = 3.3;
+    else if (marks >= 70) grade = 3.0;
+    else if (marks >= 65) grade = 2.7;
+    else if (marks >= 60) grade = 2.3;
+    else if (marks >= 58) grade = 2.0;
+    else if (marks >= 55) grade = 1.7;
+    else if (marks >= 50) grade = 1.0;
+    else grade = 0.0;
+
     totalCredits += credit;
     totalWeights += grade * credit;
   }
